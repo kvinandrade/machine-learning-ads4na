@@ -1,0 +1,75 @@
+#### TAREFA 2 :  Criar um classificador de mensagens para um bot de atendimento acadêmico - rode sem erros no VSCODE ###
+
+# Criar um classificador de mensagens para um bot de atendimento acadêmico.
+# Instruções:
+# 1. Crie uma lista de frases (ex: dúvidas sobre matrícula, notas, eventos, biblioteca)
+# 2. Crie a lista de rótulos correspondentes
+# 3. Vetorize as frases com CountVectorizer
+# 4. Treine um modelo Naive Bayes ou outro de sua escolha
+# 5. Teste com uma nova frase e imprima o resultado
+
+#### TAREFA 2 :  Criar um classificador de mensagens para um bot de atendimento acadêmico - rode sem erros no VSCODE ###
+
+# Criar um classificador de mensagens para um bot de atendimento acadêmico.
+# Instruções:
+# 1. Crie uma lista de frases (ex: dúvidas sobre matrícula, notas, eventos, biblioteca)
+# 2. Crie a lista de rótulos correspondentes
+# 3. Vetorize as frases com CountVectorizer
+# 4. Treine um modelo Naive Bayes ou outro de sua escolha
+# 5. Teste com uma nova frase e imprima o resultado
+
+# início código
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+frases = [
+    "Quando abre matrícula?",
+    "Quero me matricular",
+    "Quero trancar minha matrícula",
+    "Como faço para cancelar minha matrícula?",
+    "Quero mudar de curso",
+    "Quero negociar minha dívida",
+    "Preciso de ajuda com pagamento",
+    "Como faço para pagar minha dívida?",
+    "Quero saber sobre bolsas de estudo",
+    "Quero falar com atendente",
+    "Quero falar sobre programas governamentais (FIES, PROUNI, SISU)",
+    "Quero informações sobre eventos",
+    "Como acesso a biblioteca?"
+]
+
+rotulos = [
+    "matricula",
+    "matricula",
+    "matricula",
+    "matricula",
+    "transferencia",
+    "financeiro",
+    "financeiro",
+    "financeiro",
+    "bolsas",
+    "atendimento",
+    "programas governamentais",
+    "eventos",
+    "biblioteca"
+]
+
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(frases)
+
+modelo = MultinomialNB()
+modelo.fit(X, rotulos)
+
+while True:
+    assunto = input("Digite sua dúvida ou assunto (ou 'sair' para encerrar): ")
+    if assunto.lower() == "sair":
+        break
+    if not assunto.strip():
+        print("Por favor, digite sua dúvida ou assunto!")
+        continue
+    X_novo = vectorizer.transform([assunto])
+    predicao = modelo.predict(X_novo)
+    print(f"Intenção prevista: {predicao[0]}")

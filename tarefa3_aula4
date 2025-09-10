@@ -1,0 +1,26 @@
+#### TAREFA 3 :  Criar um classificador de Previsão de Tempo de Entrega de Pizza - rode sem erros no VSCODE ###
+# ------------------------------------------------------------------------------
+#criar um modelo que prevê o tempo de entrega (em minutos) com base na distância (em km) e no número de pizzas no pedido.
+# ------------------------------------------------------------------------------
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+distancia = float(input("Qual a distância da entrega (em km)? "))
+num_pizzas = int(input("Quantas pizzas no pedido? "))
+pedido_novo = np.array([[distancia, num_pizzas]])
+
+dados_entregas = np.array([
+    [5, 2],
+    [2, 1],
+    [10, 4],
+    [7, 3],
+    [1, 1]
+])
+
+tempos_entrega = np.array([30, 15, 55, 40, 10])
+
+modelo_entrega = LinearRegression()
+modelo_entrega.fit(dados_entregas, tempos_entrega)
+
+tempo_previsto = modelo_entrega.predict(pedido_novo)
+print(f"Tempo de entrega previsto: {tempo_previsto[0]:.2f} minutos")

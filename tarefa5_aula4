@@ -1,0 +1,45 @@
+# TAREFA 5 : Agrupar frases de um chatbot de turismo - rode sem erros no VSCODE
+# 1. Crie uma lista de frases sobre passagens, hospedagem, passeios, restaurantes
+# 2. Vetorize as frases
+# 3. Use KMeans com número de clusters à sua escolha
+# 4. Imprima a qual cluster cada frase pertence
+
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.cluster import KMeans
+import numpy as np
+
+frases = [
+    "Quero reservar hotel",
+    "Quero saber sobre pacotes de viagem",
+    "Quais são os melhores restaurantes na cidade?",
+    "Preciso de informações sobre voos",
+    "Quero saber sobre parcelamento no cartão",
+    "Quero saber sobre utilizar milhas",
+    "Quais passeios vocês recomendam?",
+    "Como faço para alterar minha reserva?",
+    "Quero cancelar minha reserva",
+    "Quais são as políticas de reembolso?",
+    "Qual o horário do check-in no hotel?",
+    "Vocês oferecem transporte do aeroporto para o hotel?",
+    "Quais são as opções de café da manhã no hotel?",
+    "Tem Wi-Fi gratuito no hotel?",
+    "Quais são as atrações turísticas próximas ao hotel?"
+]
+
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(frases)
+
+kmeans = KMeans(n_clusters=4, random_state=42, n_init=10)
+kmeans.fit(X)
+
+print("Agrupamento de mensagens:")
+for i, frase in enumerate(frases):
+    print(f"'{frase}' => Cluster {kmeans.labels_[i]}")
+
+while True:
+    nova_frase = input("\nDigite uma nova frase para saber com qual cluster ela se parece (ou 'sair' para encerrar): ")
+    if nova_frase.lower() == "sair":
+        break
+    X_novo = vectorizer.transform([nova_frase])
+    cluster_previsto = kmeans.predict(X_novo)
+    print(f"Essa frase se parece com o Cluster {cluster_previsto[0]}")
